@@ -274,17 +274,91 @@ dialog{padding:0 16px 18px}.studygrid{gap:8px}.studygrid>div{padding:11px}.study
 .thead button{font-size:9.5px}.hero .primary{padding:0 7px;font-size:11.5px}
 .grid>.icon{gap:2px}.chev:before,.check:after{font-size:11px}
 }
+.modes,.sizes,.chainTrack,.options{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.modes{padding:5px;background:var(--soft);border-radius:14px;gap:3px}
+.modes button,.sizes button,.sizes input,.options button{min-width:0;min-height:43px;border-radius:10px;color:var(--text);font-size:14px;gap:6px}
+.modes button[aria-pressed=true]{color:var(--accent);background:var(--paper);box-shadow:0 2px 6px #1a164914}
+.modes button:hover,.sizes button:hover:not(:disabled),.options button:hover:not(:disabled){color:var(--accent);background:var(--tint)}
+#panel #modehint{min-height:44px;margin:14px 0 5px}
+#sizeBox{border-top:1px solid var(--line);margin-top:8px;padding-top:16px}
+.sizeLabel{display:block;font-weight:650;color:var(--text);margin:0 0 10px}
+.sizes{grid-template-columns:repeat(4,1fr) 1.55fr;gap:8px}
+.sizes button,.sizes input,.options button{border:1px solid var(--line);background:var(--paper)}
+.sizes button[aria-pressed=true]{background:var(--tint);color:var(--accent);border-color:var(--accent)}
+.sizes input{background:var(--soft);text-align:center;font-size:16px;font-weight:700;width:100%;padding-left:9px;color:var(--ink);border-color:var(--muted)}
+.sizes input[aria-invalid=true]{border-color:#df5151}
+#poolInfo{margin-top:14px;line-height:1.5;font-size:13px;color:var(--text)}
+#poolInfo b{color:var(--green)}
+.mistakes{max-height:26vh;overflow:auto;font-size:14px}
+.mistakes p{padding:6px 0;border-bottom:1px solid var(--line)}
+.retry,.textButton{color:var(--accent);font-size:14px;min-height:36px}
+.retry{margin-top:12px}
+.chainTrack{gap:15px;margin-bottom:22px}
+.linkTile{padding:14px;border-radius:15px;background:var(--soft);border:1px solid var(--line);position:relative;min-width:0}
+.linkTile:not(:last-child):after{position:absolute;content:"";top:50%;left:100%;height:3px;width:16px;background:var(--line)}
+.linkTile.passed:after{background:#8bdbbf}
+.linkTile.current{border:1px solid var(--accent);background:var(--tint)}
+.linkTile.current .v{box-shadow:0 0 0 2px var(--paper)}
+.linkTile>div:first-child{display:flex;justify-content:space-between;align-items:center}
+.linkTile.passed>div:first-child{color:var(--green)}
+.linkTile.missed>div:first-child{color:var(--orange)}
+.linkTile .word,.blank{font-size:21px;line-height:1.4;letter-spacing:-.4px;margin-top:10px;flex-wrap:wrap;gap:3px;align-items:center}
+.linkTile .word span{overflow-wrap:anywhere;min-width:0}
+.linkTile .speak{color:var(--accent)}
+.blank{color:var(--muted);letter-spacing:3px}
+.linkTile .ipa{display:block;overflow-wrap:anywhere}
+#exercise h3{font-size:19px;letter-spacing:-.35px;overflow-wrap:anywhere}
+#chainAnswer{min-height:52px;padding:12px 14px;font-size:17px}
+.chainTools{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0 8px}
+.chainTools small{color:var(--text)}
+.options{grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0 6px}
+.options button{min-height:50px;line-height:1.4;padding:10px 12px;overflow-wrap:anywhere;color:var(--ink)}
+.options button.missed{opacity:1;color:var(--orange);background:var(--peach)}
+.copyHint,.correction{background:var(--soft);border-radius:12px;margin-top:10px;padding:12px 16px;color:var(--text);font-size:14px;overflow-wrap:anywhere}
+.correction strong{display:block;color:var(--ink);font-size:20px;margin:4px 0}
+.correction small{font-size:14px}
+.resultText{font-weight:700}
+#exercise .actions{margin-top:16px}
+@media(max-width:980px) and (min-width:761px){nav{gap:0}nav button{padding:10px 8px;font-size:13px;gap:5px}.brand{font-size:21px}.track{gap:8px}.bar{gap:6px}}
+@media(max-width:840px) and (min-width:761px){nav svg{display:none}}
+@media(max-width:520px){
+ nav{gap:2px}nav button{gap:4px;flex-direction:column;padding:6px 0;font-size:12px;min-height:53px}
+ .modes button{font-size:12px;gap:4px;flex-direction:column;min-height:54px}
+ .sizes{gap:5px}.sizes input{padding:0}
+ .chainTrack{gap:6px;margin-bottom:16px}
+ .linkTile{padding:9px 6px;border-radius:10px}
+ .linkTile:not(:last-child):after{width:7px}
+ .linkTile .word,.blank{font-size:clamp(14px,4vw,18px);margin-top:8px;gap:1px}
+ .linkTile .ru,.linkTile .ipa{font-size:12px;hyphens:auto}
+ .linkTile .speak{height:23px;width:21px}
+ .linkTile .speak svg{width:15px}
+ #exercise h3{font-size:16px}
+ #exercise .actions button{line-height:1.25;padding:10px}
+ .options{gap:7px}.options button{font-size:13px;padding:10px 6px}
+ .chainTools small{font-size:11.5px}
+ dialog{max-height:93dvh}
+ .dhead{padding:14px 0 12px}
+ .stats,.textButton{font-size:13px}
+ .progress{margin-bottom:15px}
+}
+@media(max-height:550px){
+ .dhead{padding:6px 0}
+ .chainTrack,.progress{margin-bottom:8px}
+ .linkTile{padding:6px}.linkTile .word{font-size:16px;margin-top:2px}
+ #exercise .actions{margin-top:8px}
+}
+
 </style></head>
 <body>
 <header><div class="wrap bar">
 <button data-act="home" class="brand" aria-label="VerbTrio, словарь"><svg width="40" height="40" viewBox="0 0 42 42" fill="none" aria-hidden="true"><rect x="2" y="11" width="22" height="29" rx="6" transform="rotate(-15 2 11)" fill="#cbbfff"/><rect x="9" y="5" width="23" height="31" rx="6" fill="#9881fa" stroke="var(--paper)" stroke-width="1.6"/><g transform="rotate(13 28 22)"><rect x="16" y="5" width="23" height="31" rx="6" fill="#6845ed" stroke="var(--paper)" stroke-width="1.6"/><path d="M22.5 15l5 11 5-11" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg>Verb<span>Trio</span></button>
-<nav aria-label="Режим"><button data-act="home" class="active"><i data-i="book"></i>Словарь</button><button data-act="cards"><i data-i="cards"></i>Карточки</button><button data-act="quiz"><i data-i="target"></i>Тест</button></nav>
+<nav aria-label="Режим"><button data-act="home" class="active"><i data-i="book"></i>Словарь</button><button data-act="chain"><i data-i="chain"></i>Цепочка</button><button data-act="cards"><i data-i="cards"></i>Карточки</button><button data-act="quiz"><i data-i="target"></i>Тест</button></nav>
 <div class="track"><button data-act="learned" class="meter" title="Показать выученные"><span class="ring"></span><span id="score"></span></button><button data-act="theme" class="icon" aria-label="Сменить тему" title="Сменить тему"><i data-i="moon"></i></button></div>
 </div></header>
 <main class="wrap">
 <section class="hero"><div class="intro"><h1>Неправильные глаголы</h1>
 <p>194 английских глагола с переводом каждой формы</p>
-<button class="primary" data-act="cards">Начать тренировку <i data-i="arrow"></i></button></div><svg viewBox="0 0 440 230" class="mascot" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">
+<button class="primary" data-act="chain">Начать тренировку <i data-i="arrow"></i></button></div><svg viewBox="0 0 440 230" class="mascot" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">
 <defs>
  <pattern id="graph" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M23 0H0V23" stroke="#fff" stroke-opacity=".65" stroke-width="1.6"/></pattern>
  <linearGradient id="haze"><stop stop-color="white" stop-opacity="0"/><stop offset=".34" stop-color="white"/></linearGradient>
@@ -338,6 +412,7 @@ dialog{padding:0 16px 18px}.studygrid{gap:8px}.studygrid>div{padding:11px}.study
 const verbs=[{"id":"be","en":["be","was / were","been"],"ru":["быть","был, была, было, были","бывший, побывавший"],"ipa":["biː","wɒz / wɜː","biːn"],"pattern":"A-B-C","level":"A1","ex":["I’ve been to London twice.","Я дважды был в Лондоне."],"rank":0},{"id":"have","en":["have","had","had"],"ru":["иметь","имел, был у кого-то","имевший"],"ipa":["hæv","hæd","hæd"],"pattern":"A-B-B","level":"A1","ex":["I’ve had this bike for years.","Этот велосипед у меня уже много лет."],"rank":1},{"id":"do","en":["do","did","done"],"ru":["делать","сделал","сделанный"],"ipa":["duː","dɪd","dʌn"],"pattern":"A-B-C","level":"A1","ex":["I’ve done my homework.","Я сделал домашнее задание."],"rank":2},{"id":"go","en":["go","went","gone"],"ru":["идти, ехать, уходить","пошёл, ушёл","ушедший"],"ipa":["ɡəʊ","went","ɡɒn"],"pattern":"A-B-C","level":"A1","ex":["She’s gone home.","Она ушла домой."],"rank":3},{"id":"get","en":["get","got","got / gotten"],"ru":["получать, становиться","получил, стал","полученный, ставший"],"ipa":["ɡet","ɡɒt","ɡɒt / ˈɡɒtən"],"pattern":"A-B-B","level":"A1","ex":["It’s gotten colder.","Стало холоднее."],"rank":4},{"id":"make","en":["make","made","made"],"ru":["делать, создавать","сделал","сделанный"],"ipa":["meɪk","meɪd","meɪd"],"pattern":"A-B-B","level":"A1","ex":["This cup is made of glass.","Эта чашка сделана из стекла."],"rank":5},{"id":"take","en":["take","took","taken"],"ru":["брать","взял","взятый"],"ipa":["teɪk","tʊk","ˈteɪkən"],"pattern":"A-B-C","level":"A1","ex":["Who has taken my pen?","Кто взял мою ручку?"],"rank":6},{"id":"see","en":["see","saw","seen"],"ru":["видеть","увидел","увиденный"],"ipa":["siː","sɔː","siːn"],"pattern":"A-B-C","level":"A1","ex":["Have you seen my glasses?","Ты не видел мои очки?"],"rank":7},{"id":"come","en":["come","came","come"],"ru":["приходить","пришёл","пришедший"],"ipa":["kʌm","keɪm","kʌm"],"pattern":"A-B-A","level":"A1","ex":["Your friends have come to see you.","Твои друзья пришли тебя навестить."],"rank":8},{"id":"know","en":["know","knew","known"],"ru":["знать","знал","известный, знакомый"],"ipa":["nəʊ","njuː","nəʊn"],"pattern":"A-B-C","level":"A1","ex":["I’ve known her since school.","Я знаю её со школы."],"rank":9},{"id":"give","en":["give","gave","given"],"ru":["давать","дал","данный"],"ipa":["ɡɪv","ɡeɪv","ˈɡɪvn"],"pattern":"A-B-C","level":"A1","ex":["We were given a choice.","Нам дали выбор."],"rank":10},{"id":"think","en":["think","thought","thought"],"ru":["думать","подумал","подумавший, обдуманный"],"ipa":["θɪŋk","θɔːt","θɔːt"],"pattern":"A-B-B","level":"A1","ex":["I’ve thought about your offer.","Я обдумал твоё предложение."],"rank":11},{"id":"say","en":["say","said","said"],"ru":["сказать","сказал","сказанный"],"ipa":["seɪ","sed","sed"],"pattern":"A-B-B","level":"A1","ex":["Enough has been said.","Уже достаточно сказано."],"rank":12},{"id":"find","en":["find","found","found"],"ru":["находить","нашёл","найденный"],"ipa":["faɪnd","faʊnd","faʊnd"],"pattern":"A-B-B","level":"A1","ex":["I’ve found your keys.","Я нашёл твои ключи."],"rank":13},{"id":"tell","en":["tell","told","told"],"ru":["рассказывать","рассказал","рассказанный"],"ipa":["tel","təʊld","təʊld"],"pattern":"A-B-B","level":"A1","ex":["I’ve told you everything.","Я тебе всё рассказал."],"rank":14},{"id":"become","en":["become","became","become"],"ru":["становиться","стал","ставший"],"ipa":["bɪˈkʌm","bɪˈkeɪm","bɪˈkʌm"],"pattern":"A-B-A","level":"A2","ex":["She has become a doctor.","Она стала врачом."],"rank":15},{"id":"leave","en":["leave","left","left"],"ru":["уходить, оставлять","ушёл, оставил","ушедший, оставленный"],"ipa":["liːv","left","left"],"pattern":"A-B-B","level":"A1","ex":["I’ve left my keys at work.","Я оставил ключи на работе."],"rank":16},{"id":"feel","en":["feel","felt","felt"],"ru":["чувствовать","почувствовал","почувствовавший"],"ipa":["fiːl","felt","felt"],"pattern":"A-B-B","level":"A1","ex":["I’ve never felt so happy.","Я никогда не чувствовал себя таким счастливым."],"rank":17},{"id":"put","en":["put","put","put"],"ru":["класть, ставить","положил, поставил","положенный, поставленный"],"ipa":["pʊt","pʊt","pʊt"],"pattern":"A-A-A","level":"A1","ex":["Where have you put my bag?","Куда ты положил мою сумку?"],"rank":18},{"id":"bring","en":["bring","brought","brought"],"ru":["приносить","принёс","принесённый"],"ipa":["brɪŋ","brɔːt","brɔːt"],"pattern":"A-B-B","level":"A1","ex":["I’ve brought you some tea.","Я принёс тебе чаю."],"rank":19},{"id":"begin","en":["begin","began","begun"],"ru":["начинать","начал","начатый"],"ipa":["bɪˈɡɪn","bɪˈɡæn","bɪˈɡʌn"],"pattern":"i-a-u","level":"A1","ex":["The concert has begun.","Концерт начался."],"rank":20},{"id":"keep","en":["keep","kept","kept"],"ru":["хранить, сдерживать","сохранил, сдержал","сохранённый, сдержанный"],"ipa":["kiːp","kept","kept"],"pattern":"A-B-B","level":"A2","ex":["You’ve kept your promise.","Ты сдержал обещание."],"rank":21},{"id":"hear","en":["hear","heard","heard"],"ru":["слышать","услышал","услышанный"],"ipa":["hɪə","hɜːd","hɜːd"],"pattern":"A-B-B","level":"A1","ex":["Have you heard the news?","Ты слышал новости?"],"rank":22},{"id":"write","en":["write","wrote","written"],"ru":["писать","написал","написанный"],"ipa":["raɪt","rəʊt","ˈrɪtn"],"pattern":"A-B-C","level":"A1","ex":["I’ve written you a letter.","Я написал тебе письмо."],"rank":23},{"id":"stand","en":["stand","stood","stood"],"ru":["стоять","стоял","стоявший"],"ipa":["stænd","stʊd","stʊd"],"pattern":"A-B-B","level":"A1","ex":["This house has stood here for years.","Этот дом стоит здесь много лет."],"rank":24},{"id":"meet","en":["meet","met","met"],"ru":["встречать, знакомиться","встретил, познакомился","встреченный"],"ipa":["miːt","met","met"],"pattern":"A-B-B","level":"A1","ex":["Have we met before?","Мы раньше встречались?"],"rank":25},{"id":"pay","en":["pay","paid","paid"],"ru":["платить","заплатил","оплаченный"],"ipa":["peɪ","peɪd","peɪd"],"pattern":"A-B-B","level":"A1","ex":["The bill has been paid.","Счёт оплачен."],"rank":26},{"id":"sit","en":["sit","sat","sat"],"ru":["сидеть","сидел","сидевший"],"ipa":["sɪt","sæt","sæt"],"pattern":"A-B-B","level":"A1","ex":["I’ve sat here for an hour.","Я сижу здесь уже час."],"rank":27},{"id":"speak","en":["speak","spoke","spoken"],"ru":["говорить","говорил","произнесённый"],"ipa":["spiːk","spəʊk","ˈspəʊkən"],"pattern":"A-B-C","level":"A1","ex":["English is spoken here.","Здесь говорят по-английски."],"rank":28},{"id":"read","en":["read","read","read"],"ru":["читать","прочитал","прочитанный"],"ipa":["riːd","red","red"],"pattern":"A-A-A","level":"A1","ex":["I’ve read this book twice.","Я дважды прочитал эту книгу."],"rank":29},{"id":"run","en":["run","ran","run"],"ru":["бежать","бежал","пробежавший"],"ipa":["rʌn","ræn","rʌn"],"pattern":"A-B-A","level":"A1","ex":["I’ve run five kilometres.","Я пробежал пять километров."],"rank":30},{"id":"eat","en":["eat","ate","eaten"],"ru":["есть","съел","съеденный"],"ipa":["iːt","et","ˈiːtn"],"pattern":"A-B-C","level":"A1","ex":["I’ve already eaten.","Я уже поел."],"rank":31},{"id":"drink","en":["drink","drank","drunk"],"ru":["пить","выпил","выпитый"],"ipa":["drɪŋk","dræŋk","drʌŋk"],"pattern":"i-a-u","level":"A1","ex":["Who has drunk my coffee?","Кто выпил мой кофе?"],"rank":32},{"id":"buy","en":["buy","bought","bought"],"ru":["покупать","купил","купленный"],"ipa":["baɪ","bɔːt","bɔːt"],"pattern":"A-B-B","level":"A1","ex":["I’ve bought us tickets.","Я купил нам билеты."],"rank":33},{"id":"choose","en":["choose","chose","chosen"],"ru":["выбирать","выбрал","выбранный"],"ipa":["tʃuːz","tʃəʊz","ˈtʃəʊzn"],"pattern":"A-B-C","level":"A2","ex":["Have you chosen a date?","Ты выбрал дату?"],"rank":34},{"id":"drive","en":["drive","drove","driven"],"ru":["водить машину","вёл машину","управляемый, водивший"],"ipa":["draɪv","drəʊv","ˈdrɪvn"],"pattern":"A-B-C","level":"A1","ex":["I’ve never driven a truck.","Я никогда не водил грузовик."],"rank":35},{"id":"fall","en":["fall","fell","fallen"],"ru":["падать","упал","упавший"],"ipa":["fɔːl","fel","ˈfɔːlən"],"pattern":"A-B-C","level":"A2","ex":["A tree has fallen across the road.","Дерево упало поперёк дороги."],"rank":36},{"id":"forget","en":["forget","forgot","forgotten"],"ru":["забывать","забыл","забытый"],"ipa":["fəˈɡet","fəˈɡɒt","fəˈɡɒtn"],"pattern":"A-B-C","level":"A1","ex":["I’ve forgotten my password.","Я забыл пароль."],"rank":37},{"id":"understand","en":["understand","understood","understood"],"ru":["понимать","понял","понятый"],"ipa":["ˌʌndəˈstænd","ˌʌndəˈstʊd","ˌʌndəˈstʊd"],"pattern":"A-B-B","level":"A1","ex":["Have I understood you correctly?","Я правильно тебя понял?"],"rank":38},{"id":"teach","en":["teach","taught","taught"],"ru":["учить, преподавать","научил, преподавал","преподанный"],"ipa":["tiːtʃ","tɔːt","tɔːt"],"pattern":"A-B-B","level":"A1","ex":["She’s taught me a lot.","Она многому меня научила."],"rank":39},{"id":"learn","en":["learn","learnt / learned","learnt / learned"],"ru":["учить, узнавать","выучил, узнал","выученный"],"ipa":["lɜːn","lɜːnt / lɜːnd","lɜːnt / lɜːnd"],"pattern":"A-B-B","level":"A1","ex":["I’ve learnt ten new words.","Я выучил десять новых слов."],"rank":40},{"id":"sleep","en":["sleep","slept","slept"],"ru":["спать","спал","спавший"],"ipa":["sliːp","slept","slept"],"pattern":"A-B-B","level":"A1","ex":["I haven’t slept all night.","Я всю ночь не спал."],"rank":41},{"id":"lose","en":["lose","lost","lost"],"ru":["терять, проигрывать","потерял, проиграл","потерянный, проигранный"],"ipa":["luːz","lɒst","lɒst"],"pattern":"A-B-B","level":"A1","ex":["I’ve lost my phone.","Я потерял телефон."],"rank":42},{"id":"send","en":["send","sent","sent"],"ru":["отправлять","отправил","отправленный"],"ipa":["send","sent","sent"],"pattern":"A-B-B","level":"A1","ex":["I’ve sent you the address.","Я отправил тебе адрес."],"rank":43},{"id":"show","en":["show","showed","shown / showed"],"ru":["показывать","показал","показанный"],"ipa":["ʃəʊ","ʃəʊd","ʃəʊn / ʃəʊd"],"pattern":"A-B-C","level":"A1","ex":["We were shown our room.","Нам показали нашу комнату."],"rank":44},{"id":"build","en":["build","built","built"],"ru":["строить","построил","построенный"],"ipa":["bɪld","bɪlt","bɪlt"],"pattern":"A-B-B","level":"A2","ex":["This house was built in 1990.","Этот дом построили в 1990 году."],"rank":45},{"id":"break","en":["break","broke","broken"],"ru":["ломать","сломал","сломанный"],"ipa":["breɪk","brəʊk","ˈbrəʊkən"],"pattern":"A-B-C","level":"A1","ex":["The window is broken.","Окно разбито."],"rank":46},{"id":"wear","en":["wear","wore","worn"],"ru":["носить одежду","носил","ношеный"],"ipa":["weə","wɔː","wɔːn"],"pattern":"A-B-C","level":"A1","ex":["This coat has never been worn.","Это пальто ни разу не надевали."],"rank":47},{"id":"win","en":["win","won","won"],"ru":["выигрывать","выиграл","выигранный"],"ipa":["wɪn","wʌn","wʌn"],"pattern":"A-B-B","level":"A1","ex":["Our team has won the cup.","Наша команда выиграла кубок."],"rank":48},{"id":"fly","en":["fly","flew","flown"],"ru":["летать","летел","летавший"],"ipa":["flaɪ","fluː","fləʊn"],"pattern":"A-B-C","level":"A1","ex":["Have you ever flown before?","Ты раньше летал на самолёте?"],"rank":49},{"id":"arise","en":["arise","arose","arisen"],"ru":["возникать","возник","возникший"],"ipa":["əˈraɪz","əˈrəʊz","əˈrɪzn"],"pattern":"A-B-C","level":"B2","ex":["A new problem has arisen.","Возникла новая проблема."],"rank":100},{"id":"awake","en":["awake","awoke","awoken"],"ru":["просыпаться","проснулся","проснувшийся"],"ipa":["əˈweɪk","əˈwəʊk","əˈwəʊkən"],"pattern":"A-B-C","level":"B2","ex":["The baby has just awoken.","Малыш только что проснулся."],"rank":101},{"id":"babysit","en":["babysit","babysat","babysat"],"ru":["сидеть с ребёнком","сидел с ребёнком","присматривавший за ребёнком"],"ipa":["ˈbeɪbisɪt","ˈbeɪbisæt","ˈbeɪbisæt"],"pattern":"A-B-B","level":"A2","ex":["I’ve babysat for them twice.","Я дважды сидел с их ребёнком."],"rank":102},{"id":"bear","en":["bear","bore","borne / born"],"ru":["нести, рожать","нёс, родила","перенесённый / рождённый"],"ipa":["beə","bɔː","bɔːn"],"pattern":"A-B-C","level":"B2","ex":["I was born in May.","Я родился в мае."],"rank":104},{"id":"beat","en":["beat","beat","beaten"],"ru":["бить, побеждать","победил","побеждённый"],"ipa":["biːt","biːt","ˈbiːtn"],"pattern":"A-B-C","level":"A2","ex":["We’ve beaten the champions.","Мы победили чемпионов."],"rank":105},{"id":"bend","en":["bend","bent","bent"],"ru":["сгибать","согнул","согнутый"],"ipa":["bend","bent","bent"],"pattern":"A-B-B","level":"B1","ex":["The key is bent.","Ключ погнут."],"rank":108},{"id":"bet","en":["bet","bet","bet"],"ru":["держать пари","поспорил","заключивший пари"],"ipa":["bet","bet","bet"],"pattern":"A-A-A","level":"B1","ex":["I’ve bet on the wrong team.","Я поставил не на ту команду."],"rank":109},{"id":"bid","en":["bid","bid","bid"],"ru":["предлагать цену","предложил цену","предложивший цену"],"ipa":["bɪd","bɪd","bɪd"],"pattern":"A-A-A","level":"C1","ex":["Someone has bid more.","Кто-то предложил больше."],"rank":110},{"id":"bind","en":["bind","bound","bound"],"ru":["связывать","связал","связанный"],"ipa":["baɪnd","baʊnd","baʊnd"],"pattern":"A-B-B","level":"C1","ex":["The letters were bound with ribbon.","Письма были перевязаны лентой."],"rank":111},{"id":"bite","en":["bite","bit","bitten"],"ru":["кусать","укусил","укушенный"],"ipa":["baɪt","bɪt","ˈbɪtn"],"pattern":"A-B-C","level":"A2","ex":["I’ve been bitten by a mosquito.","Меня укусил комар."],"rank":112},{"id":"bleed","en":["bleed","bled","bled"],"ru":["кровоточить","кровоточил","кровоточивший"],"ipa":["bliːd","bled","bled"],"pattern":"A-B-B","level":"B2","ex":["My nose has bled twice today.","Сегодня у меня дважды шла кровь из носа."],"rank":113},{"id":"blow","en":["blow","blew","blown"],"ru":["дуть","дул","дувший, сдутый"],"ipa":["bləʊ","bluː","bləʊn"],"pattern":"A-B-C","level":"A2","ex":["The wind has blown my hat off.","Ветер сдул мою шляпу."],"rank":114},{"id":"breed","en":["breed","bred","bred"],"ru":["разводить животных","вывел","выведенный"],"ipa":["briːd","bred","bred"],"pattern":"A-B-B","level":"C1","ex":["These dogs were bred for herding.","Этих собак вывели для выпаса скота."],"rank":116},{"id":"broadcast","en":["broadcast","broadcast","broadcast"],"ru":["транслировать","показал в эфире","переданный в эфир"],"ipa":["ˈbrɔːdkɑːst","ˈbrɔːdkɑːst","ˈbrɔːdkɑːst"],"pattern":"A-A-A","level":"B2","ex":["The match was broadcast live.","Матч показали в прямом эфире."],"rank":118},{"id":"burn","en":["burn","burnt / burned","burnt / burned"],"ru":["жечь, гореть","сжёг, горел","сожжённый, сгоревший"],"ipa":["bɜːn","bɜːnt / bɜːnd","bɜːnt / bɜːnd"],"pattern":"A-B-B","level":"A2","ex":["I’ve burnt the toast.","Я сжёг тост."],"rank":120},{"id":"burst","en":["burst","burst","burst"],"ru":["лопаться","лопнул","лопнувший"],"ipa":["bɜːst","bɜːst","bɜːst"],"pattern":"A-A-A","level":"B2","ex":["A pipe has burst.","Труба лопнула."],"rank":121},{"id":"cast","en":["cast","cast","cast"],"ru":["бросать, отбрасывать","бросил","брошенный"],"ipa":["kɑːst","kɑːst","kɑːst"],"pattern":"A-A-A","level":"C1","ex":["The net was cast into the sea.","Сеть забросили в море."],"rank":123},{"id":"catch","en":["catch","caught","caught"],"ru":["ловить","поймал","пойманный"],"ipa":["kætʃ","kɔːt","kɔːt"],"pattern":"A-B-B","level":"A2","ex":["We’ve caught a fish.","Мы поймали рыбу."],"rank":124},{"id":"cling","en":["cling","clung","clung"],"ru":["цепляться","вцепился","вцепившийся"],"ipa":["klɪŋ","klʌŋ","klʌŋ"],"pattern":"A-B-B","level":"C1","ex":["The child has clung to me all day.","Ребёнок весь день за меня держался."],"rank":126},{"id":"cost","en":["cost","cost","cost"],"ru":["стоить","стоил","обошедшийся"],"ipa":["kɒst","kɒst","kɒst"],"pattern":"A-A-A","level":"A1","ex":["It has cost us a lot.","Нам это дорого обошлось."],"rank":128},{"id":"creep","en":["creep","crept","crept"],"ru":["подкрадываться","подкрался","подкравшийся"],"ipa":["kriːp","krept","krept"],"pattern":"A-B-B","level":"B2","ex":["The cat has crept up behind me.","Кот подкрался ко мне сзади."],"rank":129},{"id":"cut","en":["cut","cut","cut"],"ru":["резать","разрезал","разрезанный"],"ipa":["kʌt","kʌt","kʌt"],"pattern":"A-A-A","level":"A1","ex":["The cake has been cut in half.","Торт разрезали пополам."],"rank":130},{"id":"deal","en":["deal","dealt","dealt"],"ru":["иметь дело, раздавать","имел дело, раздал","имевший дело, розданный"],"ipa":["diːl","delt","delt"],"pattern":"A-B-B","level":"B1","ex":["The cards have been dealt.","Карты розданы."],"rank":131},{"id":"dig","en":["dig","dug","dug"],"ru":["копать","выкопал","выкопанный"],"ipa":["dɪɡ","dʌɡ","dʌɡ"],"pattern":"A-B-B","level":"B1","ex":["The dog has dug a hole.","Собака вырыла яму."],"rank":132},{"id":"dive","en":["dive","dived / dove","dived"],"ru":["нырять","нырнул","нырнувший"],"ipa":["daɪv","daɪvd / doʊv","daɪvd"],"pattern":"A-B-B","level":"B1","ex":["I’ve never dived here.","Я здесь ещё не нырял."],"rank":133},{"id":"draw","en":["draw","drew","drawn"],"ru":["рисовать","нарисовал","нарисованный"],"ipa":["drɔː","druː","drɔːn"],"pattern":"A-B-C","level":"A1","ex":["This map was drawn by hand.","Эту карту нарисовали от руки."],"rank":135},{"id":"dream","en":["dream","dreamt / dreamed","dreamt / dreamed"],"ru":["мечтать","мечтал","мечтавший"],"ipa":["driːm","dremt / driːmd","dremt / driːmd"],"pattern":"A-B-B","level":"A2","ex":["I’ve always dreamt of travelling.","Я всегда мечтал путешествовать."],"rank":136},{"id":"dwell","en":["dwell","dwelt / dwelled","dwelt / dwelled"],"ru":["проживать","проживал","проживавший"],"ipa":["dwel","dwelt / dweld","dwelt / dweld"],"pattern":"A-B-B","level":"C1","ex":["People have dwelt here for centuries.","Люди живут здесь веками."],"rank":139},{"id":"feed","en":["feed","fed","fed"],"ru":["кормить","накормил","накормленный"],"ipa":["fiːd","fed","fed"],"pattern":"A-B-B","level":"A2","ex":["Have you fed the cat?","Ты покормил кота?"],"rank":142},{"id":"fight","en":["fight","fought","fought"],"ru":["драться, бороться","боролся","боровшийся"],"ipa":["faɪt","fɔːt","fɔːt"],"pattern":"A-B-B","level":"A2","ex":["They’ve fought for this for years.","Они годами за это боролись."],"rank":144},{"id":"fit","en":["fit","fitted / fit","fitted / fit"],"ru":["подходить по размеру","подошёл","подошедший по размеру"],"ipa":["fɪt","ˈfɪtɪd / fɪt","ˈfɪtɪd / fɪt"],"pattern":"A-B-B","level":"B1","ex":["These shoes have never fitted me.","Эти туфли мне всегда были не по размеру."],"rank":146},{"id":"flee","en":["flee","fled","fled"],"ru":["убегать","убежал","сбежавший"],"ipa":["fliː","fled","fled"],"pattern":"A-B-B","level":"C1","ex":["The birds have fled the nest.","Птицы покинули гнездо."],"rank":147},{"id":"fling","en":["fling","flung","flung"],"ru":["швырять","швырнул","брошенный"],"ipa":["flɪŋ","flʌŋ","flʌŋ"],"pattern":"A-B-B","level":"C1","ex":["The door was flung open.","Дверь резко распахнули."],"rank":148},{"id":"forbid","en":["forbid","forbade","forbidden"],"ru":["запрещать","запретил","запрещённый"],"ipa":["fəˈbɪd","fəˈbæd","fəˈbɪdn"],"pattern":"A-B-C","level":"B2","ex":["Parking is forbidden here.","Парковка здесь запрещена."],"rank":150},{"id":"forecast","en":["forecast","forecast","forecast"],"ru":["прогнозировать","спрогнозировал","предсказанный"],"ipa":["ˈfɔːkɑːst","ˈfɔːkɑːst","ˈfɔːkɑːst"],"pattern":"A-A-A","level":"B2","ex":["Rain is forecast for Friday.","На пятницу прогнозируют дождь."],"rank":151},{"id":"foresee","en":["foresee","foresaw","foreseen"],"ru":["предвидеть","предвидел","предвиденный"],"ipa":["fɔːˈsiː","fɔːˈsɔː","fɔːˈsiːn"],"pattern":"A-B-C","level":"C1","ex":["Nobody could have foreseen this.","Никто не мог этого предвидеть."],"rank":152},{"id":"forgive","en":["forgive","forgave","forgiven"],"ru":["прощать","простил","прощённый"],"ipa":["fəˈɡɪv","fəˈɡeɪv","fəˈɡɪvn"],"pattern":"A-B-C","level":"B1","ex":["She’s forgiven me.","Она меня простила."],"rank":154},{"id":"freeze","en":["freeze","froze","frozen"],"ru":["замерзать, замораживать","замёрз, заморозил","замёрзший, замороженный"],"ipa":["friːz","frəʊz","ˈfrəʊzn"],"pattern":"A-B-C","level":"B1","ex":["The lake has frozen over.","Озеро замёрзло."],"rank":155},{"id":"grind","en":["grind","ground","ground"],"ru":["молоть","смолол","молотый"],"ipa":["ɡraɪnd","ɡraʊnd","ɡraʊnd"],"pattern":"A-B-B","level":"C1","ex":["The coffee was freshly ground.","Кофе только что смололи."],"rank":159},{"id":"grow","en":["grow","grew","grown"],"ru":["расти, выращивать","вырос, вырастил","выросший, выращенный"],"ipa":["ɡrəʊ","ɡruː","ɡrəʊn"],"pattern":"A-B-C","level":"A2","ex":["You’ve grown so much!","Как же ты вырос!"],"rank":160},{"id":"hang","en":["hang","hung","hung"],"ru":["вешать, висеть","повесил, висел","повешенный, висевший"],"ipa":["hæŋ","hʌŋ","hʌŋ"],"pattern":"A-B-B","level":"B1","ex":["I’ve hung up your coat.","Я повесил твоё пальто."],"rank":161},{"id":"hide","en":["hide","hid","hidden"],"ru":["прятать","спрятал","спрятанный"],"ipa":["haɪd","hɪd","ˈhɪdn"],"pattern":"A-B-C","level":"A2","ex":["The key is hidden under a stone.","Ключ спрятан под камнем."],"rank":164},{"id":"hit","en":["hit","hit","hit"],"ru":["ударять","ударил","задетый ударом"],"ipa":["hɪt","hɪt","hɪt"],"pattern":"A-A-A","level":"A2","ex":["The ball has hit the window.","Мяч ударился об окно."],"rank":165},{"id":"hold","en":["hold","held","held"],"ru":["держать","держал","удерживаемый"],"ipa":["həʊld","held","held"],"pattern":"A-B-B","level":"A2","ex":["The rope was held by two people.","Верёвку держали два человека."],"rank":166},{"id":"hurt","en":["hurt","hurt","hurt"],"ru":["ранить, причинять боль","ранил","раненый, обиженный"],"ipa":["hɜːt","hɜːt","hɜːt"],"pattern":"A-A-A","level":"A2","ex":["Nobody was hurt.","Никто не пострадал."],"rank":167},{"id":"kneel","en":["kneel","knelt / kneeled","knelt / kneeled"],"ru":["вставать на колени","встал на колени","вставший на колени"],"ipa":["niːl","nelt / niːld","nelt / niːld"],"pattern":"A-B-B","level":"C1","ex":["He has knelt down beside her.","Он опустился рядом с ней на колени."],"rank":169},{"id":"lay","en":["lay","laid","laid"],"ru":["класть","положил","положенный"],"ipa":["leɪ","leɪd","leɪd"],"pattern":"A-B-B","level":"B1","ex":["The table has been laid.","Стол накрыт."],"rank":171},{"id":"lead","en":["lead","led","led"],"ru":["вести, возглавлять","вёл, возглавил","возглавляемый"],"ipa":["liːd","led","led"],"pattern":"A-B-B","level":"B1","ex":["The team was led by Anna.","Команду возглавляла Анна."],"rank":172},{"id":"lean","en":["lean","leant / leaned","leant / leaned"],"ru":["наклоняться, опираться","наклонился, опёрся","наклонившийся"],"ipa":["liːn","lent / liːnd","lent / liːnd"],"pattern":"A-B-B","level":"B2","ex":["He has leant forward.","Он наклонился вперёд."],"rank":173},{"id":"leap","en":["leap","leapt / leaped","leapt / leaped"],"ru":["прыгать","прыгнул","прыгнувший"],"ipa":["liːp","lept / liːpt","lept / liːpt"],"pattern":"A-B-B","level":"C1","ex":["The cat has leapt over the fence.","Кот перепрыгнул через забор."],"rank":174},{"id":"lend","en":["lend","lent","lent"],"ru":["давать взаймы","одолжил кому-то","данный взаймы"],"ipa":["lend","lent","lent"],"pattern":"A-B-B","level":"A2","ex":["I’ve lent my bike to a friend.","Я дал другу свой велосипед."],"rank":177},{"id":"let","en":["let","let","let"],"ru":["позволять","позволил","позволивший"],"ipa":["let","let","let"],"pattern":"A-A-A","level":"A2","ex":["They’ve let us in.","Нас впустили."],"rank":178},{"id":"lie","en":["lie","lay","lain"],"ru":["лежать","лежал","лежавший"],"ipa":["laɪ","leɪ","leɪn"],"pattern":"A-B-C","level":"B1","ex":["The book has lain here for weeks.","Книга лежит здесь уже несколько недель."],"rank":179},{"id":"light","en":["light","lit","lit"],"ru":["зажигать, освещать","зажёг, осветил","зажжённый, освещённый"],"ipa":["laɪt","lɪt","lɪt"],"pattern":"A-B-B","level":"B1","ex":["The candles have been lit.","Свечи зажгли."],"rank":180},{"id":"mean","en":["mean","meant","meant"],"ru":["означать, иметь в виду","означал, имел в виду","подразумевавшийся"],"ipa":["miːn","ment","ment"],"pattern":"A-B-B","level":"A2","ex":["That was meant as a joke.","Это задумывалось как шутка."],"rank":183},{"id":"mishear","en":["mishear","misheard","misheard"],"ru":["расслышать неверно","ослышался","ослышавшийся"],"ipa":["ˌmɪsˈhɪə","ˌmɪsˈhɜːd","ˌmɪsˈhɜːd"],"pattern":"A-B-B","level":"B2","ex":["I must have misheard you.","Наверное, я тебя не расслышал."],"rank":185},{"id":"mislead","en":["mislead","misled","misled"],"ru":["вводить в заблуждение","ввёл в заблуждение","введённый в заблуждение"],"ipa":["ˌmɪsˈliːd","ˌmɪsˈled","ˌmɪsˈled"],"pattern":"A-B-B","level":"C1","ex":["We were misled by the map.","Карта ввела нас в заблуждение."],"rank":186},{"id":"misspell","en":["misspell","misspelt / misspelled","misspelt / misspelled"],"ru":["писать с ошибкой","написал с ошибкой","написанный с ошибкой"],"ipa":["ˌmɪsˈspel","ˌmɪsˈspelt / ˌmɪsˈspeld","ˌmɪsˈspelt / ˌmɪsˈspeld"],"pattern":"A-B-B","level":"B2","ex":["My name is misspelt here.","Здесь моё имя написано с ошибкой."],"rank":187},{"id":"mistake","en":["mistake","mistook","mistaken"],"ru":["путать, принимать за","перепутал","ошибочно принятый за"],"ipa":["mɪˈsteɪk","mɪˈstʊk","mɪˈsteɪkən"],"pattern":"A-B-C","level":"B2","ex":["I may have mistaken him for Tom.","Возможно, я принял его за Тома."],"rank":188},{"id":"misunderstand","en":["misunderstand","misunderstood","misunderstood"],"ru":["неверно понимать","не так понял","неверно понятый"],"ipa":["ˌmɪsʌndəˈstænd","ˌmɪsʌndəˈstʊd","ˌmɪsʌndəˈstʊd"],"pattern":"A-B-B","level":"B1","ex":["You’ve misunderstood me.","Ты меня не так понял."],"rank":189},{"id":"mow","en":["mow","mowed","mown / mowed"],"ru":["косить","скосил","скошенный"],"ipa":["məʊ","məʊd","məʊn / məʊd"],"pattern":"A-B-C","level":"B2","ex":["The grass has just been mown.","Траву только что скосили."],"rank":190},{"id":"outgrow","en":["outgrow","outgrew","outgrown"],"ru":["перерастать","перерос","переросший"],"ipa":["ˌaʊtˈɡrəʊ","ˌaʊtˈɡruː","ˌaʊtˈɡrəʊn"],"pattern":"A-B-C","level":"C1","ex":["She’s outgrown her shoes.","Она выросла из своих туфель."],"rank":191},{"id":"outrun","en":["outrun","outran","outrun"],"ru":["обгонять в беге","обогнал","обогнавший"],"ipa":["ˌaʊtˈrʌn","ˌaʊtˈræn","ˌaʊtˈrʌn"],"pattern":"A-B-A","level":"C1","ex":["He’s outrun everyone else.","Он обогнал всех остальных."],"rank":192},{"id":"overcome","en":["overcome","overcame","overcome"],"ru":["преодолевать","преодолел","преодолённый"],"ipa":["ˌəʊvəˈkʌm","ˌəʊvəˈkeɪm","ˌəʊvəˈkʌm"],"pattern":"A-B-A","level":"B2","ex":["I’ve overcome my fear of heights.","Я преодолел страх высоты."],"rank":193},{"id":"overdo","en":["overdo","overdid","overdone"],"ru":["перестараться","перестарался","перестаравшийся"],"ipa":["ˌəʊvəˈduː","ˌəʊvəˈdɪd","ˌəʊvəˈdʌn"],"pattern":"A-B-C","level":"C1","ex":["I’ve overdone it at the gym.","Я перестарался в спортзале."],"rank":194},{"id":"overhear","en":["overhear","overheard","overheard"],"ru":["случайно услышать","подслушал","подслушанный"],"ipa":["ˌəʊvəˈhɪə","ˌəʊvəˈhɜːd","ˌəʊvəˈhɜːd"],"pattern":"A-B-B","level":"B2","ex":["Their conversation was overheard.","Их разговор подслушали."],"rank":195},{"id":"override","en":["override","overrode","overridden"],"ru":["отменять решение","отменил","отменённый"],"ipa":["ˌəʊvəˈraɪd","ˌəʊvəˈrəʊd","ˌəʊvəˈrɪdn"],"pattern":"A-B-C","level":"C1","ex":["The decision was overridden.","Решение отменили."],"rank":196},{"id":"oversee","en":["oversee","oversaw","overseen"],"ru":["контролировать","контролировал","под контролем"],"ipa":["ˌəʊvəˈsiː","ˌəʊvəˈsɔː","ˌəʊvəˈsiːn"],"pattern":"A-B-C","level":"C1","ex":["The work was overseen by an expert.","Работу контролировал специалист."],"rank":197},{"id":"oversleep","en":["oversleep","overslept","overslept"],"ru":["проспать","проспал","проспавший"],"ipa":["ˌəʊvəˈsliːp","ˌəʊvəˈslept","ˌəʊvəˈslept"],"pattern":"A-B-B","level":"B1","ex":["I’ve overslept again!","Я опять проспал!"],"rank":198},{"id":"overtake","en":["overtake","overtook","overtaken"],"ru":["обгонять","обогнал","обогнавший"],"ipa":["ˌəʊvəˈteɪk","ˌəʊvəˈtʊk","ˌəʊvəˈteɪkən"],"pattern":"A-B-C","level":"B2","ex":["A cyclist has overtaken us.","Нас обогнал велосипедист."],"rank":199},{"id":"overthrow","en":["overthrow","overthrew","overthrown"],"ru":["свергать","сверг","свергнутый"],"ipa":["ˌəʊvəˈθrəʊ","ˌəʊvəˈθruː","ˌəʊvəˈθrəʊn"],"pattern":"A-B-C","level":"C1","ex":["The king was overthrown.","Короля свергли."],"rank":200},{"id":"prove","en":["prove","proved","proven / proved"],"ru":["доказывать","доказал","доказанный"],"ipa":["pruːv","pruːvd","ˈpruːvn / pruːvd"],"pattern":"A-B-C","level":"B1","ex":["The theory has been proven.","Теория доказана."],"rank":202},{"id":"quit","en":["quit","quit","quit"],"ru":["бросать, увольняться","бросил, уволился","бросивший, уволившийся"],"ipa":["kwɪt","kwɪt","kwɪt"],"pattern":"A-A-A","level":"B1","ex":["She’s quit her job.","Она уволилась."],"rank":204},{"id":"rebuild","en":["rebuild","rebuilt","rebuilt"],"ru":["перестраивать","перестроил","перестроенный"],"ipa":["ˌriːˈbɪld","ˌriːˈbɪlt","ˌriːˈbɪlt"],"pattern":"A-B-B","level":"B1","ex":["The station was rebuilt last year.","Вокзал перестроили в прошлом году."],"rank":206},{"id":"redo","en":["redo","redid","redone"],"ru":["переделывать","переделал","переделанный"],"ipa":["ˌriːˈduː","ˌriːˈdɪd","ˌriːˈdʌn"],"pattern":"A-B-C","level":"B1","ex":["I’ve redone the first task.","Я переделал первое задание."],"rank":207},{"id":"repay","en":["repay","repaid","repaid"],"ru":["возвращать долг","вернул долг","возвращённый, погашенный"],"ipa":["rɪˈpeɪ","rɪˈpeɪd","rɪˈpeɪd"],"pattern":"A-B-B","level":"B2","ex":["The loan has been repaid.","Кредит погашен."],"rank":208},{"id":"resell","en":["resell","resold","resold"],"ru":["перепродавать","перепродал","перепроданный"],"ipa":["ˌriːˈsel","ˌriːˈsəʊld","ˌriːˈsəʊld"],"pattern":"A-B-B","level":"B2","ex":["The tickets were resold.","Билеты перепродали."],"rank":209},{"id":"retell","en":["retell","retold","retold"],"ru":["пересказывать","пересказал","пересказанный"],"ipa":["ˌriːˈtel","ˌriːˈtəʊld","ˌriːˈtəʊld"],"pattern":"A-B-B","level":"A2","ex":["This story has been retold many times.","Эту историю пересказывали много раз."],"rank":210},{"id":"rethink","en":["rethink","rethought","rethought"],"ru":["переосмысливать","переосмыслил","переосмысленный"],"ipa":["ˌriːˈθɪŋk","ˌriːˈθɔːt","ˌriːˈθɔːt"],"pattern":"A-B-B","level":"C1","ex":["We’ve rethought our plan.","Мы пересмотрели наш план."],"rank":211},{"id":"rewind","en":["rewind","rewound","rewound"],"ru":["перематывать назад","перемотал","перемотанный"],"ipa":["ˌriːˈwaɪnd","ˌriːˈwaʊnd","ˌriːˈwaʊnd"],"pattern":"A-B-B","level":"B2","ex":["I’ve rewound the tape.","Я перемотал кассету."],"rank":212},{"id":"rewrite","en":["rewrite","rewrote","rewritten"],"ru":["переписывать","переписал","переписанный"],"ipa":["ˌriːˈraɪt","ˌriːˈrəʊt","ˌriːˈrɪtn"],"pattern":"A-B-C","level":"B1","ex":["The ending was rewritten.","Концовку переписали."],"rank":213},{"id":"rid","en":["rid","rid","rid"],"ru":["избавлять","избавил","избавленный"],"ipa":["rɪd","rɪd","rɪd"],"pattern":"A-A-A","level":"B2","ex":["We’ve rid the garden of weeds.","Мы очистили сад от сорняков."],"rank":214},{"id":"ride","en":["ride","rode","ridden"],"ru":["ездить верхом, кататься","ехал, катался","ездивший, катавшийся"],"ipa":["raɪd","rəʊd","ˈrɪdn"],"pattern":"A-B-C","level":"A1","ex":["Have you ever ridden a horse?","Ты когда-нибудь ездил верхом?"],"rank":215},{"id":"ring","en":["ring","rang","rung"],"ru":["звонить","звонил","звонивший, прозвеневший"],"ipa":["rɪŋ","ræŋ","rʌŋ"],"pattern":"i-a-u","level":"A2","ex":["The bell has already rung.","Звонок уже прозвенел."],"rank":216},{"id":"rise","en":["rise","rose","risen"],"ru":["подниматься","поднялся","поднявшийся"],"ipa":["raɪz","rəʊz","ˈrɪzn"],"pattern":"A-B-C","level":"B1","ex":["Prices have risen again.","Цены снова выросли."],"rank":217},{"id":"seek","en":["seek","sought","sought"],"ru":["искать","искал","искомый"],"ipa":["siːk","sɔːt","sɔːt"],"pattern":"A-B-B","level":"C1","ex":["We’ve sought help before.","Мы и раньше обращались за помощью."],"rank":221},{"id":"sell","en":["sell","sold","sold"],"ru":["продавать","продал","проданный"],"ipa":["sel","səʊld","səʊld"],"pattern":"A-B-B","level":"A1","ex":["All the tickets have been sold.","Все билеты проданы."],"rank":222},{"id":"set","en":["set","set","set"],"ru":["устанавливать","установил","установленный"],"ipa":["set","set","set"],"pattern":"A-A-A","level":"B1","ex":["The date has been set.","Дата назначена."],"rank":224},{"id":"sew","en":["sew","sewed","sewn / sewed"],"ru":["шить","сшил","сшитый"],"ipa":["səʊ","səʊd","səʊn / səʊd"],"pattern":"A-B-C","level":"B2","ex":["This dress was sewn by hand.","Это платье сшили вручную."],"rank":225},{"id":"shake","en":["shake","shook","shaken"],"ru":["трясти","встряхнул","встряхнутый, потрясённый"],"ipa":["ʃeɪk","ʃʊk","ˈʃeɪkən"],"pattern":"A-B-C","level":"B1","ex":["He was shaken by the news.","Новость его потрясла."],"rank":226},{"id":"shed","en":["shed","shed","shed"],"ru":["сбрасывать","сбросил","сброшенный"],"ipa":["ʃed","ʃed","ʃed"],"pattern":"A-A-A","level":"C1","ex":["The trees have shed their leaves.","Деревья сбросили листья."],"rank":227},{"id":"shine","en":["shine","shone","shone"],"ru":["сиять, светить","сиял","сиявший"],"ipa":["ʃaɪn","ʃɒn","ʃɒn"],"pattern":"A-B-B","level":"B1","ex":["The sun has shone all day.","Сегодня весь день светило солнце."],"rank":228},{"id":"shoot","en":["shoot","shot","shot"],"ru":["снимать фильм","снял","снятый"],"ipa":["ʃuːt","ʃɒt","ʃɒt"],"pattern":"A-B-B","level":"B1","ex":["The film was shot in Rome.","Фильм сняли в Риме."],"rank":229},{"id":"shrink","en":["shrink","shrank","shrunk"],"ru":["уменьшаться, садиться","уменьшился, сел","уменьшившийся, севший"],"ipa":["ʃrɪŋk","ʃræŋk","ʃrʌŋk"],"pattern":"i-a-u","level":"C1","ex":["My sweater has shrunk.","Мой свитер сел."],"rank":231},{"id":"shut","en":["shut","shut","shut"],"ru":["закрывать","закрыл","закрытый"],"ipa":["ʃʌt","ʃʌt","ʃʌt"],"pattern":"A-A-A","level":"A2","ex":["The shop is shut.","Магазин закрыт."],"rank":232},{"id":"sing","en":["sing","sang","sung"],"ru":["петь","спел","спетый"],"ipa":["sɪŋ","sæŋ","sʌŋ"],"pattern":"i-a-u","level":"A1","ex":["This song is sung in French.","Эту песню поют на французском."],"rank":233},{"id":"sink","en":["sink","sank","sunk"],"ru":["тонуть","затонул","затонувший"],"ipa":["sɪŋk","sæŋk","sʌŋk"],"pattern":"i-a-u","level":"B2","ex":["The boat has sunk.","Лодка затонула."],"rank":234},{"id":"slide","en":["slide","slid","slid"],"ru":["скользить","скользнул","скользнувший"],"ipa":["slaɪd","slɪd","slɪd"],"pattern":"A-B-B","level":"B2","ex":["The book has slid off the table.","Книга соскользнула со стола."],"rank":237},{"id":"sling","en":["sling","slung","slung"],"ru":["закидывать","закинул","закинутый"],"ipa":["slɪŋ","slʌŋ","slʌŋ"],"pattern":"A-B-B","level":"C1","ex":["A bag was slung over his shoulder.","У него через плечо была перекинута сумка."],"rank":238},{"id":"slit","en":["slit","slit","slit"],"ru":["разрезать","разрезал","разрезанный"],"ipa":["slɪt","slɪt","slɪt"],"pattern":"A-A-A","level":"C1","ex":["The envelope was slit open.","Конверт вскрыли."],"rank":239},{"id":"smell","en":["smell","smelt / smelled","smelt / smelled"],"ru":["пахнуть, нюхать","пах, понюхал","пахнувший"],"ipa":["smel","smelt / smeld","smelt / smeld"],"pattern":"A-B-B","level":"A2","ex":["I’ve never smelt anything like it.","Я никогда раньше не чувствовал такого запаха."],"rank":240},{"id":"sow","en":["sow","sowed","sown / sowed"],"ru":["сеять","посеял","посеянный"],"ipa":["səʊ","səʊd","səʊn / səʊd"],"pattern":"A-B-C","level":"C1","ex":["The seeds have been sown.","Семена посеяны."],"rank":241},{"id":"speed","en":["speed","sped / speeded","sped / speeded"],"ru":["мчаться","промчался","промчавшийся"],"ipa":["spiːd","sped / ˈspiːdɪd","sped / ˈspiːdɪd"],"pattern":"A-B-B","level":"B2","ex":["A train has sped past.","Мимо промчался поезд."],"rank":243},{"id":"spell","en":["spell","spelt / spelled","spelt / spelled"],"ru":["писать по буквам","написал по буквам","написанный по буквам"],"ipa":["spel","spelt / speld","spelt / speld"],"pattern":"A-B-B","level":"A2","ex":["How is your name spelt?","Как пишется твоё имя?"],"rank":244},{"id":"spend","en":["spend","spent","spent"],"ru":["тратить, проводить время","потратил, провёл","потраченный, проведённый"],"ipa":["spend","spent","spent"],"pattern":"A-B-B","level":"A1","ex":["I’ve spent all my money.","Я потратил все деньги."],"rank":245},{"id":"spill","en":["spill","spilt / spilled","spilt / spilled"],"ru":["проливать","пролил","пролитый"],"ipa":["spɪl","spɪlt / spɪld","spɪlt / spɪld"],"pattern":"A-B-B","level":"B2","ex":["I’ve spilt some milk.","Я пролил немного молока."],"rank":246},{"id":"spin","en":["spin","spun","spun"],"ru":["вращать, крутиться","крутил, крутился","раскрученный"],"ipa":["spɪn","spʌn","spʌn"],"pattern":"A-B-B","level":"B2","ex":["The wheel has spun twice.","Колесо сделало два оборота."],"rank":247},{"id":"spit","en":["spit","spat","spat"],"ru":["плевать","выплюнул","выплюнутый"],"ipa":["spɪt","spæt","spæt"],"pattern":"A-B-B","level":"C1","ex":["He’s spat out the seed.","Он выплюнул косточку."],"rank":248},{"id":"split","en":["split","split","split"],"ru":["разделять","разделил","разделённый"],"ipa":["splɪt","splɪt","splɪt"],"pattern":"A-A-A","level":"B2","ex":["The class was split into groups.","Класс разделили на группы."],"rank":249},{"id":"spoil","en":["spoil","spoilt / spoiled","spoilt / spoiled"],"ru":["портить, баловать","испортил, избаловал","испорченный, избалованный"],"ipa":["spɔɪl","spɔɪlt / spɔɪld","spɔɪlt / spɔɪld"],"pattern":"A-B-B","level":"B1","ex":["The rain has spoilt our plans.","Дождь испортил наши планы."],"rank":250},{"id":"spread","en":["spread","spread","spread"],"ru":["распространять","распространил","распространённый"],"ipa":["spred","spred","spred"],"pattern":"A-A-A","level":"B2","ex":["The news has spread quickly.","Новость быстро разлетелась."],"rank":251},{"id":"spring","en":["spring","sprang","sprung"],"ru":["прыгать, возникать","прыгнул, возник","возникший"],"ipa":["sprɪŋ","spræŋ","sprʌŋ"],"pattern":"i-a-u","level":"C1","ex":["New cafés have sprung up here.","Здесь появились новые кафе."],"rank":252},{"id":"steal","en":["steal","stole","stolen"],"ru":["красть","украл","украденный"],"ipa":["stiːl","stəʊl","ˈstəʊlən"],"pattern":"A-B-C","level":"A2","ex":["My bike has been stolen.","Мой велосипед украли."],"rank":254},{"id":"stick","en":["stick","stuck","stuck"],"ru":["приклеивать, застревать","приклеил, застрял","приклеенный, застрявший"],"ipa":["stɪk","stʌk","stʌk"],"pattern":"A-B-B","level":"B1","ex":["The drawer is stuck.","Ящик заело."],"rank":255},{"id":"sting","en":["sting","stung","stung"],"ru":["жалить","ужалил","ужаленный"],"ipa":["stɪŋ","stʌŋ","stʌŋ"],"pattern":"A-B-B","level":"C1","ex":["I’ve been stung by a bee.","Меня ужалила пчела."],"rank":256},{"id":"stink","en":["stink","stank","stunk"],"ru":["вонять","вонял","дурно пахнувший"],"ipa":["stɪŋk","stæŋk","stʌŋk"],"pattern":"i-a-u","level":"C1","ex":["The fridge has stunk for days.","Из холодильника уже несколько дней дурно пахнет."],"rank":257},{"id":"stride","en":["stride","strode","stridden"],"ru":["шагать","зашагал","шагавший"],"ipa":["straɪd","strəʊd","ˈstrɪdn"],"pattern":"A-B-C","level":"C1","ex":["She has stridden ahead.","Она широким шагом ушла вперёд."],"rank":258},{"id":"strike","en":["strike","struck","struck"],"ru":["ударять, бить","ударил","поражённый"],"ipa":["straɪk","strʌk","strʌk"],"pattern":"A-B-B","level":"B2","ex":["The clock has struck twelve.","Часы пробили двенадцать."],"rank":259},{"id":"string","en":["string","strung","strung"],"ru":["нанизывать","нанизал","нанизанный"],"ipa":["strɪŋ","strʌŋ","strʌŋ"],"pattern":"A-B-B","level":"C1","ex":["The beads were strung on a thread.","Бусины нанизали на нитку."],"rank":260},{"id":"strive","en":["strive","strove","striven"],"ru":["стремиться","стремился","стремившийся"],"ipa":["straɪv","strəʊv","ˈstrɪvn"],"pattern":"A-B-C","level":"C1","ex":["We’ve always striven to improve.","Мы всегда стремились стать лучше."],"rank":261},{"id":"swear","en":["swear","swore","sworn"],"ru":["клясться","поклялся","поклявшийся"],"ipa":["sweə","swɔː","swɔːn"],"pattern":"A-B-C","level":"B2","ex":["I’ve sworn to keep it secret.","Я поклялся хранить это в тайне."],"rank":262},{"id":"sweep","en":["sweep","swept","swept"],"ru":["подметать","подмёл","подметённый"],"ipa":["swiːp","swept","swept"],"pattern":"A-B-B","level":"B2","ex":["The floor has been swept.","Пол подметён."],"rank":263},{"id":"swell","en":["swell","swelled","swollen"],"ru":["опухать","опух","опухший"],"ipa":["swel","sweld","ˈswəʊlən"],"pattern":"A-B-C","level":"B2","ex":["My ankle is swollen.","У меня опухла лодыжка."],"rank":264},{"id":"swim","en":["swim","swam","swum"],"ru":["плавать","плавал, плыл","плававший, проплывший"],"ipa":["swɪm","swæm","swʌm"],"pattern":"i-a-u","level":"A1","ex":["I’ve swum across this lake.","Я переплыл это озеро."],"rank":265},{"id":"swing","en":["swing","swung","swung"],"ru":["качаться","качнулся","качнувшийся"],"ipa":["swɪŋ","swʌŋ","swʌŋ"],"pattern":"A-B-B","level":"B2","ex":["The door has swung open.","Дверь распахнулась."],"rank":266},{"id":"tear","en":["tear","tore","torn"],"ru":["рвать","порвал","порванный"],"ipa":["teə","tɔː","tɔːn"],"pattern":"A-B-C","level":"B1","ex":["My shirt is torn.","Моя рубашка порвана."],"rank":269},{"id":"throw","en":["throw","threw","thrown"],"ru":["бросать","бросил","брошенный"],"ipa":["θrəʊ","θruː","θrəʊn"],"pattern":"A-B-C","level":"A2","ex":["The ball was thrown too high.","Мяч бросили слишком высоко."],"rank":272},{"id":"thrust","en":["thrust","thrust","thrust"],"ru":["резко толкать, совать","сунул","засунутый"],"ipa":["θrʌst","θrʌst","θrʌst"],"pattern":"A-A-A","level":"C1","ex":["A note was thrust into my hand.","Мне в руку сунули записку."],"rank":273},{"id":"tread","en":["tread","trod","trodden"],"ru":["ступать","ступил","ступивший"],"ipa":["tred","trɒd","ˈtrɒdn"],"pattern":"A-B-C","level":"C1","ex":["I’ve trodden in a puddle.","Я наступил в лужу."],"rank":274},{"id":"undergo","en":["undergo","underwent","undergone"],"ru":["проходить, подвергаться","прошёл, подвергся","прошедший, подвергшийся"],"ipa":["ˌʌndəˈɡəʊ","ˌʌndəˈwent","ˌʌndəˈɡɒn"],"pattern":"A-B-C","level":"C1","ex":["The city has undergone major changes.","Город сильно изменился."],"rank":275},{"id":"undertake","en":["undertake","undertook","undertaken"],"ru":["браться за дело","взялся","взявшийся"],"ipa":["ˌʌndəˈteɪk","ˌʌndəˈtʊk","ˌʌndəˈteɪkən"],"pattern":"A-B-C","level":"C1","ex":["We’ve undertaken a new project.","Мы взялись за новый проект."],"rank":277},{"id":"undo","en":["undo","undid","undone"],"ru":["расстёгивать, отменять","расстегнул, отменил","расстёгнутый, отменённый"],"ipa":["ʌnˈduː","ʌnˈdɪd","ʌnˈdʌn"],"pattern":"A-B-C","level":"B1","ex":["Your top button is undone.","У тебя расстёгнута верхняя пуговица."],"rank":278},{"id":"unwind","en":["unwind","unwound","unwound"],"ru":["разматывать, расслабляться","размотал, расслабился","размотанный"],"ipa":["ʌnˈwaɪnd","ʌnˈwaʊnd","ʌnˈwaʊnd"],"pattern":"A-B-B","level":"B2","ex":["The thread has unwound.","Нитка размоталась."],"rank":279},{"id":"uphold","en":["uphold","upheld","upheld"],"ru":["поддерживать, отстаивать","поддержал","поддержанный"],"ipa":["ʌpˈhəʊld","ʌpˈheld","ʌpˈheld"],"pattern":"A-B-B","level":"C1","ex":["The decision was upheld.","Решение оставили в силе."],"rank":280},{"id":"upset","en":["upset","upset","upset"],"ru":["расстраивать","расстроил","расстроенный"],"ipa":["ʌpˈset","ʌpˈset","ʌpˈset"],"pattern":"A-A-A","level":"B1","ex":["She was upset by the news.","Новость её расстроила."],"rank":281},{"id":"wake","en":["wake","woke","woken"],"ru":["просыпаться, будить","проснулся, разбудил","проснувшийся, разбуженный"],"ipa":["weɪk","wəʊk","ˈwəʊkən"],"pattern":"A-B-C","level":"A1","ex":["I’ve just woken up.","Я только что проснулся."],"rank":282},{"id":"weave","en":["weave","wove","woven"],"ru":["ткать, плести","соткал, сплёл","сотканный, сплетённый"],"ipa":["wiːv","wəʊv","ˈwəʊvən"],"pattern":"A-B-C","level":"B2","ex":["The rug was woven by hand.","Ковёр соткали вручную."],"rank":284},{"id":"weep","en":["weep","wept","wept"],"ru":["плакать","плакал","плакавший"],"ipa":["wiːp","wept","wept"],"pattern":"A-B-B","level":"C1","ex":["I’ve wept with joy before.","Мне уже доводилось плакать от радости."],"rank":285},{"id":"wet","en":["wet","wet / wetted","wet / wetted"],"ru":["мочить","намочил","намоченный"],"ipa":["wet","wet / ˈwetɪd","wet / ˈwetɪd"],"pattern":"A-A-A","level":"B1","ex":["I’ve wet the cloth.","Я намочил ткань."],"rank":286},{"id":"wind","en":["wind","wound","wound"],"ru":["заводить, наматывать","завёл, намотал","заведённый, намотанный"],"ipa":["waɪnd","waʊnd","waʊnd"],"pattern":"A-B-B","level":"C1","ex":["Have you wound the clock?","Ты завёл часы?"],"rank":288},{"id":"withdraw","en":["withdraw","withdrew","withdrawn"],"ru":["снимать деньги, отзывать","снял, отозвал","снятый, отозванный"],"ipa":["wɪðˈdrɔː","wɪðˈdruː","wɪðˈdrɔːn"],"pattern":"A-B-C","level":"B2","ex":["The offer was withdrawn.","Предложение отозвали."],"rank":289},{"id":"withhold","en":["withhold","withheld","withheld"],"ru":["удерживать, скрывать","удержал, скрыл","удержанный, скрытый"],"ipa":["wɪðˈhəʊld","wɪðˈheld","wɪðˈheld"],"pattern":"A-B-B","level":"C1","ex":["Some details were withheld.","Некоторые подробности скрыли."],"rank":290},{"id":"withstand","en":["withstand","withstood","withstood"],"ru":["выдерживать","выдержал","выдержавший"],"ipa":["wɪðˈstænd","wɪðˈstʊd","wɪðˈstʊd"],"pattern":"A-B-B","level":"C1","ex":["The roof has withstood the storm.","Крыша выдержала бурю."],"rank":291},{"id":"wring","en":["wring","wrung","wrung"],"ru":["выжимать","выжал","выжатый"],"ipa":["rɪŋ","rʌŋ","rʌŋ"],"pattern":"A-B-B","level":"C1","ex":["I’ve wrung out the towel.","Я выжал полотенце."],"rank":292}];
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s))
 const icons={
+ chain:'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19',
  book:'M12 6Q8 3 2 5V20Q8 18 12 21Q16 18 22 20V5Q16 3 12 6V21',
  cards:'M6 17 3 16Q1 16 2 13L5 4Q5 2 7 2L16 5 M11 6L21 8Q23 8 22 11L20 21Q20 23 17 22L8 20Q6 20 7 17L9 8Q9 6 11 6Z',
  target:'M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9M17 12a5 5 0 1 1-5-5 5 5 0 0 1 5 5M12 12h.1',
@@ -358,6 +433,8 @@ const dialog=$('dialog'), panel=$('#panel'), q=$('#q'), byId=new Map(verbs.map(v
 let store={}, timer
 try{store=JSON.parse(localStorage.getItem('verbtrio-1'))||{}}catch{}
 const known=new Set(store.known),stars=new Set(store.stars),review=new Set(store.review)
+const studied=new Set(store.studied??[...known,...review])
+let preferredSize=store.size||10
 let dark=!!store.dark, view={ipa:false,ru:true,v1:true,v2:true,v3:true,...store.view}
 const fresh=()=>({level:'',set:'',group:'',sort:'',status:''})
 let filters=fresh(),fav=false,shown=[],opened=new Set(),shownCells=new Set(),session=null
@@ -367,7 +444,7 @@ function toast(s){
  timer=setTimeout(()=>t.hidden=true,3300)
 }
 function save(){
- try{localStorage.setItem('verbtrio-1',JSON.stringify({known:[...known],stars:[...stars],review:[...review],dark,view}))}
+ try{localStorage.setItem('verbtrio-1',JSON.stringify({known:[...known],stars:[...stars],review:[...review],studied:[...studied],size:preferredSize,dark,view}))}
  catch{toast('Браузер не разрешает сохранять прогресс.')}
 }
 function meter(){
@@ -461,33 +538,232 @@ function speak(v,j,b){
  speechSynthesis.speak(u)
 }
 
-const toggle=(s,id)=>s.has(id)?s.delete(id):s.add(id)
-function setup(mode){
- session={mode}
- const filterActive=shown.length!==verbs.length
- const opts={...filterActive&&shown.length?{selection:'Текущая выборка · '+shown.length}:{},base:'Базовые 50',all:'Все 194',...stars.size?{stars:'Избранное · '+stars.size}:{},...review.size?{missed:'На повторение · '+review.size}:{},...known.size?{known:'Выученные · '+known.size}:{}}
- modal(mode==='cards'?'Карточки':'Тест на знание форм',
- '<p class="hint">'+(mode==='cards'?'Вспомните вторую и третью формы, откройте ответ и оцените себя.':'Впишите V2 и V3. Если есть варианты через косую черту, достаточно любого из них.')+'</p>'+
- select('Подборка','pool',opts)+select('За раунд','amount',{'5':'5 глаголов','10':'10 глаголов','20':'20 глаголов',all:'Вся подборка'},'10')+
- '<p class="hint">Сначала идут слова на повторение, затем новые. Если слов меньше, раунд будет короче.</p>'+
+const modes={
+ chain:['Цепочка','Переведите V1, напишите V2 и переведите её. Затем сделайте то же с V3.'],
+ cards:['Карточки','Вспомните V2 и V3, откройте ответ и оцените себя.'],
+ quiz:['Тест','Впишите V2 и V3. Для каждой формы достаточно одного варианта.']
+}
+function shuffled(items){
+ const result=[...items]
+ for(let i=result.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1))
+  ;[result[i],result[j]]=[result[j],result[i]]
+ }
+ return result
+}
+function practicePool(key){
+ const source=key==='selection'?shown:verbs
+ return [...new Set(source.filter(v=>key==='base'?v.rank<50:key==='stars'?stars.has(v.id):key==='missed'?review.has(v.id):key==='known'?known.has(v.id):true).map(v=>v.id))].map(id=>byId.get(id))
+}
+function setup(mode,previous=''){
+ const opts={...shown.length&&shown.length<verbs.length?{selection:'Текущая выборка · '+shown.length}:{},all:'Все 194',base:'Базовые 50',...stars.size?{stars:'Избранное · '+stars.size}:{},...review.size?{missed:'На повторение · '+review.size}:{},...known.size?{known:'Выученные · '+known.size}:{}}
+ session={mode,pool:opts[previous]?previous:Object.keys(opts)[0]}
+ modal('Тренировка',
+ '<div class="modes">'+Object.entries(modes).map(([key,[name]])=>`<button data-act="mode" data-mode="${key}" aria-pressed="${key===mode}">${icon(key==='quiz'?'target':key,17)}${name}</button>`).join('')+'</div>'+
+ '<p class="hint" id="modehint">'+modes[mode][1]+'</p>'+
+ select('Подборка','pool',opts,session.pool)+
+ '<div id="sizeBox"><label class="sizeLabel" for="amount">Глаголов за раунд</label><div class="sizes">'+
+ [5,10,20,'all'].map(n=>`<button data-act="size" data-n="${n}">${n==='all'?'Все':n}</button>`).join('')+
+ '<input type="number" min="1" step="1" inputmode="numeric" id="amount" placeholder="Своё" aria-label="Своё количество глаголов"></div></div>'+
+ '<div id="poolInfo" aria-live="polite"></div>'+
  actions(btn('exit','Отмена','secondary'),btn('start','Начать '+icon('arrow'))))
+ $('#pool').onchange=configurePool
+ $('#amount').oninput=validateSize
+ $('#amount').onfocus=e=>e.target.select()
+ configurePool()
+}
+function configurePool(){
+ const key=$('#pool').value
+ session.pool=key
+ session.poolList=practicePool(key)
+ // Explicit review is independent of the new-word queue.
+ session.explicit=key==='missed'||key==='known'||(key==='selection'&&['yes','review'].includes(filters.status))
+ session.available=session.poolList.filter(v=>session.explicit||!studied.has(v.id))
+ const left=session.available.length
+ $('#sizeBox').hidden=!left
+ $('#amount').max=left
+ $('#amount').value=Math.min(preferredSize,left)
+ $$('[data-act=size]').forEach(b=>b.disabled=Number(b.dataset.n)>left)
+ validateSize()
+}
+function validateSize(){
+ const {available,poolList,explicit}=session
+ const left=available.length,field=$('#amount'),n=field.valueAsNumber
+ const valid=Number.isInteger(n)&&n>0&&n<=left&&/^\d+$/.test(field.value)
+ const startBtn=$('[data-act=start]')
+ startBtn.disabled=!valid&&!!left
+ field.setAttribute('aria-invalid',!!left&&!valid)
+ $$('[data-act=size]').forEach(b=>b.setAttribute('aria-pressed',valid&&(Number(b.dataset.n)===n||(b.dataset.n==='all'&&n===left&&![5,10,20].includes(n)))))
+ startBtn.innerHTML=(left?'Начать':'Пройти заново')+icon('arrow',17)
+ $('#poolInfo').innerHTML=!left?'<b>Подборка пройдена!</b> Можно начать новый круг. Отметки «Знаю» сохранятся.':
+ !valid?`<span class="bad">Введите целое число от 1 до ${left}.</span>`:
+ explicit?'Повторение по вашему выбору. Каждый глагол встретится один раз.':
+ `<b>Без повторов</b> · Осталось ${left} из ${poolList.length}. ${left===1?'':'Введите своё число в поле справа.'}`
+ return valid
 }
 function start(){
- const choice=$('#pool').value
- const pool=choice==='selection'?shown:verbs.filter(v=>choice==='base'?v.rank<50:choice==='stars'?stars.has(v.id):choice==='missed'?review.has(v.id):choice==='known'?known.has(v.id):true)
- const sorted=pool.map(v=>({v,n:Math.random()+(review.has(v.id)?0:known.has(v.id)?2:1)})).sort((a,b)=>a.n-b.n).map(x=>x.v)
- round(sorted.slice(0,Number($('#amount').value)||pool.length))
+ const {available,poolList,pool}=session
+ if(!available.length){
+  poolList.forEach(v=>studied.delete(v.id))
+  save();configurePool();return
+ }
+ if(!validateSize())return $('#amount').focus()
+ const n=Number($('#amount').value)
+ if(n!==available.length||n>preferredSize)preferredSize=n
+ save()
+ const order=shuffled(available).sort((a,b)=>Number(known.has(a.id))-Number(known.has(b.id)))
+ round(order.slice(0,n),pool)
 }
-function round(list){session={mode:session.mode,list,pos:0,wrong:[]};question()}
+function round(list,pool){
+ session={mode:session.mode,pool,list,pos:0,wrong:[]}
+ question()
+}
+function finish(){
+ const {list,wrong,mode}=session
+ const count=list.length-wrong.length
+ const title=mode==='chain'?'Цепочек без ошибок':mode==='cards'?'Знаю':'Верных ответов'
+ modal('Раунд завершён',`<div class="task"><h2>${count} из ${list.length}</h2><p>${title}</p></div>`+
+ (wrong.length?'<p class="hint">На повторение</p><div class="mistakes">'+wrong.map(v=>`<p><b>${v.en.join(' · ')}</b> — ${v.ru[0]}</p>`).join('')+'</div>':'<p class="hint">Все глаголы раунда отмечены как выученные.</p>')+
+ (wrong.length?'<button data-act="again" class="retry">Повторить ошибки · '+wrong.length+'</button>':'')+
+ actions(btn('exit','К словарю','secondary'),btn('more','Ещё раунд')))
+}
+const splitAnswer=s=>normalize(s).split(/\s*[,/;]\s*/).filter(Boolean)
+function matchesEnglish(v,j,answer){
+ const alternatives=v.en[j].split(' / '),parts=normalize(answer).split(/\s*[/,]\s*|\s+/)
+ return parts.length<=alternatives.length&&new Set(parts).size===parts.length&&parts.every(p=>alternatives.includes(p))
+}
+const synonyms={
+ be:['','бывал,был(а)','был,была,были,бывало,бывал,побывал'],
+ do:['','делал','выполненный'],have:['обладать','был,была,были','имел'],
+ go:['пойти,ходить,ездить,уйти','шел,ехал,поехал','уехавший,ушел'],
+ get:['получить','получал',''],see:['увидеть','видел','виденный'],
+ write:['написать','писал',''],take:['взять','брал',''],
+ eat:['кушать,съесть','ел',''],read:['прочитать','читал',''],
+ drink:['выпить','пил',''],give:['дать','давал',''],
+ come:['прийти','приходил',''],make:['сделать,создать','создал,делал','созданный'],
+ speak:['разговаривать','сказал,разговаривал','сказанный'],
+ know:['','был знаком','узнанный'],run:['бегать','побежал,пробежал','бежавший']
+}
+function matchesRussian(v,j,answer){
+ const words=splitAnswer(answer.replace(/[.!?]+$/,''))
+ const accept=splitAnswer(v.ru[j]+','+(synonyms[v.id]?.[j]||''))
+ return words.length>0&&words.every(w=>accept.includes(w))
+}
+function candidates(v,j,translation){
+ const key=translation?'ru':'en', answers=[v[key][j]]
+ const occupied=new Set(splitAnswer(v[key][j]+','+(translation?synonyms[v.id]?.[j]||'':'')))
+ const choices=shuffled(verbs.filter(x=>x.id!==v.id))
+ // Match the grammatical form, avoid duplicate options and close word families.
+ for(const x of choices){
+  if(x.id.endsWith(v.id)||v.id.endsWith(x.id))continue
+  const label=x[key][j],terms=splitAnswer(label)
+  if(terms.some(t=>occupied.has(t)))continue
+  terms.forEach(t=>occupied.add(t));answers.push(label)
+  if(answers.length===4)break
+ }
+ return shuffled(answers)
+}
+function beginChain(){
+ Object.assign(session,{step:0,errors:[],feedback:false,useOptions:false})
+ chainScreen()
+}
+function chainScreen(){
+ const {v,step,pos,list,errors}=session
+ const j=Math.ceil(step/2),translation=step%2===0,done=step===5
+ const header=`<div class="stats"><span>Глагол <b>${pos+1} из ${list.length}</b></span><span>${done?'Цепочка собрана':'Шаг '+(step+1)+' из 5'}</span></div>
+ <div class="progress"><div style="width:${100*(pos+step/5)/list.length}%"></div></div>`
+ const strip=[0,1,2].map(k=>{
+  const complete=step>2*k,active=!done&&k===j
+  const status=errors.some(s=>Math.ceil(s/2)===k)?'missed':'passed'
+  return `<div class="linkTile ${active?'current':complete?status:''}">
+   <div>${badge(k)} ${complete?icon(status==='passed'?'check':'close',15):''}</div>
+   ${step>=k*2?word(v,k):'<div class="blank">···</div>'}
+   ${complete?ru(v,k):''}
+  </div>`
+ }).join('')
+ const nextLabel=pos+1===list.length?'Итоги раунда':'Следующий глагол'
+ modal('Цепочка',header+'<div class="chainTrack">'+strip+'</div><div id="exercise" aria-live="polite"></div>',true)
+ const box=$('#exercise')
+ session.feedback=false
+ if(done){
+  record(!errors.length)
+  box.innerHTML=`<p class="resultText ${errors.length?'':'good'}">${errors.length?'Верно '+(5-errors.length)+' из 5 · Глагол добавлен на повторение':'Все пять шагов верны!'}</p>`+example(v)+actions('',btn('advanceChain',nextLabel+icon('arrow')))
+  $('[data-act=advanceChain]').focus({preventScroll:true})
+  return
+ }
+ const prompt=translation?'Переведите '+v.en[j]+' на русский':'Напишите V'+(j+1)+' · '+labels[j]
+ box.innerHTML=`<h3>${prompt}</h3><div id="chainEntry"></div><div id="chainFeedback"></div>`
+ if(translation&&session.useOptions) return optionsForStep()
+ showTyping()
+}
+function showTyping(){
+ const {step,v}=session,j=Math.ceil(step/2),translation=step%2===0
+ const box=$('#chainEntry')
+ const label=translation?'Перевод на русский':'Форма V'+(j+1)
+ box.innerHTML=`<input id="chainAnswer" class="answer" aria-label="${label}" placeholder="${translation?'Введите перевод':'Введите форму на английском'}" lang="${translation?'ru':'en'}" spellcheck="false" enterkeyhint="done" autocomplete="off" autocorrect="off" autocapitalize="off" maxlength="100">
+ <div class="chainTools">${btn('options',translation?'Выбрать перевод':'Найти форму','textButton')}${!translation&&v.en[j].includes('/')?'<small>Достаточно одного варианта</small>':''}</div>
+ <div id="suggestions"></div>${actions(btn('pass','Не знаю','secondary'),btn('submitStep','Проверить '+icon('arrow',17)))}`
+ const field=$('#chainAnswer')
+ field.onkeydown=e=>{
+  if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if(!e.repeat)checkStep()}
+ }
+ if(!window.matchMedia('(pointer:coarse)').matches)field.focus({preventScroll:true})
+}
+function optionsForStep(){
+ const {step,v}=session,j=Math.ceil(step/2),translation=step%2===0
+ session.options=candidates(v,j,translation)
+ const tiles='<div class="options">'+session.options.map((label,i)=>`<button data-act="pick" data-index="${i}">${label}</button>`).join('')+'</div>'
+ if(translation){
+  session.useOptions=true
+  $('#chainEntry').innerHTML=tiles+'<div class="chainTools">'+btn('typeRu','Ввести перевод','textButton')+btn('pass','Не знаю','textButton')+'</div>'
+ }else{
+  $('#suggestions').innerHTML='<p class="hint">Выберите форму, затем напишите её в поле выше.</p>'+tiles
+  $('[data-act=options]').hidden=true
+ }
+}
+function pickOption(b){
+ const {step,v,options,errors}=session,j=Math.ceil(step/2)
+ const answer=options[b.dataset.index]
+ if(step%2===0)return checkStep(answer)
+ if(v.en[j]!==answer){
+  b.disabled=true;b.classList.add('missed')
+  if(!errors.includes(step))errors.push(step)
+  $('#suggestions .hint').textContent='Другая форма. Попробуйте ещё раз.'
+  return
+ }
+ $('#suggestions').innerHTML='<div class="copyHint">Теперь напишите <b lang="en">'+answer+'</b></div>'
+ $('#chainAnswer').focus()
+}
+function checkStep(choice=null,skip=false){
+ if(session.feedback)return
+ const {step,v}=session,j=Math.ceil(step/2),translation=step%2===0
+ const field=$('#chainAnswer')
+ const answer=skip?'':choice??field.value.trim()
+ if(!skip&&!answer){field.focus();return toast('Введите ответ или нажмите «Не знаю».')}
+ const correct=translation?matchesRussian(v,j,answer):matchesEnglish(v,j,answer)
+ if(correct)return stepForward()
+ session.feedback=true
+ const allow=translation&&field&&!skip
+ $('#chainEntry').innerHTML=''
+ $('#chainFeedback').innerHTML=`<div class="correction"><span>${skip?'Ответ':allow?'В словаре другой вариант':'Правильный ответ'}</span>
+ <strong>${translation?v.ru[j]:v.en[j]}</strong>${skip?'':'<small id="yours"></small>'}</div>`+
+ actions(allow?btn('accept','Засчитать мой перевод','secondary'):'',btn('continue','Дальше '+icon('arrow')))
+ if(!skip)$('#yours').textContent='Ваш ответ — '+answer
+ $('[data-act=continue]').focus({preventScroll:true})
+}
+function stepForward(wrong=false){
+ if(wrong&&!session.errors.includes(session.step))session.errors.push(session.step)
+ session.step++
+ chainScreen()
+}
+
+
+const toggle=(s,id)=>s.has(id)?s.delete(id):s.add(id)
 function question(){
  const {mode,list,pos,wrong}=session,card=mode==='cards',v=list[pos]
  session.v=v;session.checked=false
- if(!v){
- modal('Раунд завершён',`<div class="task"><h2>${list.length-wrong.length} из ${list.length}</h2><p>${card?'Отмечено как выученные':'Верных ответов'}</p></div>`+
- (wrong.length?'<p class="hint">На повторение</p>'+wrong.map(v=>`<p><b>${v.en.join(' · ')}</b> — ${v.ru[0]}</p>`).join(''):'<p class="hint">Все слова этого раунда отмечены как выученные.</p>')+
- actions(btn('exit','К словарю','secondary'),wrong.length?btn('again','Повторить ошибки'):btn(mode,'Ещё раунд')))
- return
- }
+ if(!v)return finish()
+ if(mode==='chain')return beginChain()
  const progress=`<div class="stats"><span>Глагол ${pos+1} из ${list.length}</span><span>${card?'Знаю':'Верно'} · ${pos-wrong.length}</span></div><div class="progress"><div style="width:${pos/list.length*100}%"></div></div>`
  const task=`<div class="task">${full(v,0)}</div>`
  modal(card?'Карточки':'Тест',progress+task+'<div id="response">'+(card?'<p class="hint">Как звучат Past Simple и Past Participle?</p>'+actions('',btn('flip','Показать ответ')):`<form id="test"><div class="studygrid">${[1,2].map(j=>`<div><label>${badge(j)} ${labels[j]}<input id="a${j}" class="answer" lang="en" placeholder="Введите форму" spellcheck="false" autocapitalize="off" autocomplete="off"></label><span class="ru">${v.ru[j]}</span><div id="result${j}"></div></div>`).join('')}</div><div id="feedback"></div>${actions(btn('skip','Не знаю','secondary'),btn('test','Проверить'))}</form>`)+'</div>',true)
@@ -499,6 +775,7 @@ function flip(){
 }
 function record(ok){
  let {v,wrong}=session
+ studied.add(v.id)
  if(ok){known.add(v.id);review.delete(v.id)}
  else{wrong.push(v);known.delete(v.id);review.add(v.id)}
  save();meter()
@@ -511,8 +788,8 @@ function verify(skip){
  }
  let ok=!skip,v=session.v
  for(let j of [1,2]){
- const input=$('#a'+j), alternatives=v.en[j].split(' / '),given=normalize(input.value).split(/\s*[/,]\s*|\s+/)
- const hit=given.length<=alternatives.length&&new Set(given).size===given.length&&given.every(x=>alternatives.includes(x))
+ const input=$('#a'+j)
+ const hit=matchesEnglish(v,j,input.value)
  if(!hit)ok=false
  input.readOnly=true;input.classList.add(hit?'good':'bad')
  $('#result'+j).innerHTML=word(v,j)
@@ -555,14 +832,29 @@ document.addEventListener('click',e=>{
  case 'default':view={ipa:false,ru:true,v1:true,v2:true,v3:true};shownCells.clear();save();stop();return render()
  case 'help':return help()
  case 'exit':return stop()
- case 'cards':case 'quiz':return setup(action)
+ case 'cards':case 'quiz':case 'chain':return setup(action)
+ case 'mode':
+  session.mode=b.dataset.mode
+  $$('.modes button').forEach(t=>t.setAttribute('aria-pressed',t===b))
+  $('#modehint').textContent=modes[session.mode][1]
+  return
+ case 'size':$('#amount').value=b.dataset.n==='all'?session.available.length:b.dataset.n;return validateSize()
+ case 'options':return optionsForStep()
+ case 'typeRu':session.useOptions=false;return showTyping()
+ case 'pick':return pickOption(b)
+ case 'pass':return checkStep(null,true)
+ case 'submitStep':return checkStep()
+ case 'accept':return stepForward()
+ case 'continue':return stepForward(true)
+ case 'advanceChain':return advance()
+ case 'more':return setup(session.mode,session.pool)
  case 'start':return start()
  case 'flip':return flip()
  case 'ok':case 'miss':record(action==='ok');return advance()
  case 'test':return verify(false)
  case 'skip':return verify(true)
  case 'next':return advance()
- case 'again':return round(session.wrong)
+ case 'again':return round(session.wrong,session.pool)
  default:return
  }
  const keyboard=b?.matches(':focus-visible')
@@ -570,6 +862,8 @@ document.addEventListener('click',e=>{
  if(keyboard)$(`.entry[data-id="${id}"] [data-act="${action}"]`)?.focus({preventScroll:true})
 })
 document.addEventListener('keydown',e=>{
+ if(e.target.id==='amount'&&e.key==='Enter'){e.preventDefault();if(!e.repeat)start()}
+ if(dialog.open&&e.key==='Enter'&&e.repeat){e.preventDefault();return}
  if(e.key==='/'&&!dialog.open&&document.activeElement!==q&&!e.metaKey&&!e.ctrlKey){e.preventDefault();q.focus()}
  if(e.key==='Escape'&&q===document.activeElement){q.value='';render()}
  if(e.key==='Enter'&&session?.mode==='quiz'&&e.target.matches('.answer')){e.preventDefault();if(session.checked)advance();else if(e.target.id==='a1'&&!$('#a2').value)$('#a2').focus();else verify(false)}
